@@ -39,14 +39,16 @@ router.post("/", CreateAnUserValidator, validatedResult, async function (req, re
 router.put("/:id", ModifyAnUserValidator, validatedResult, async function (req, res, next) {
   try {
     let id = req.params.id;
-    let updatedItem = await userModel.findByIdAndUpdate
-      (id, req.body, { new: true });
+    let [affectedRows] = await userModel.update(req.body, {
+      where: { id: id }
+    });
 
-    if (!updatedItem) return res.status(404).send({ message: "id not found" });
+    if (affectedRows === 0) return res.status(404).send({ message: "id not found" });
 
-    let populated = await userModel
-      .findById(updatedItem._id)
-    res.send(populated);
+    let updatedItem = await userModel.findByPk(id, {
+      include: { model: require('../schemas/roles'), as: 'role' }
+    });
+    res.send(updatedItem);
   } catch (err) {
     res.status(400).send({ message: err.message });
   }
@@ -55,14 +57,14 @@ router.put("/:id", ModifyAnUserValidator, validatedResult, async function (req, 
 router.delete("/:id", async function (req, res, next) {
   try {
     let id = req.params.id;
-    let updatedItem = await userModel.findByIdAndUpdate(
-      id,
+    let [affectedRows] = await userModel.update(
       { isDeleted: true },
-      { new: true }
+      { where: { id: id } }
     );
-    if (!updatedItem) {
+    if (affectedRows === 0) {
       return res.status(404).send({ message: "id not found" });
     }
+    let updatedItem = await userModel.findByPk(id);
     res.send(updatedItem);
   } catch (err) {
     res.status(400).send({ message: err.message });

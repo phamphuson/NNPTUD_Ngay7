@@ -1,76 +1,88 @@
-const mongoose = require("mongoose");
-let bcrypt = require('bcrypt')
-const userSchema = new mongoose.Schema(
-  {
-    username: {
-      type: String,
-      required: [true, "Username is required"],
-      unique: true
-    },
+const { DataTypes } = require('sequelize');
+const { sequelize } = require('../utils/db');
+const bcrypt = require('bcrypt');
+const Role = require('./roles');
 
-    password: {
-      type: String,
-      required: [true, "Password is required"]
-    },
-
-    email: {
-      type: String,
-      required: [true, "Email is required"],
-      unique: true,
-      lowercase: true
-    },
-
-    fullName: {
-      type: String,
-      default: ""
-    },
-
-    avatarUrl: {
-      type: String,
-      default: "https://i.sstatic.net/l60Hf.png"
-    },
-
-    status: {
-      type: Boolean,
-      default: false
-    },
-
-    role: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "role",
-      required: true
-    },
-
-    loginCount: {
-      type: Number,
-      default: 0,
-      min: [0, "Login count cannot be negative"]
-    },
-    isDeleted: {
-      type: Boolean,
-      default: false
-    },
-    lockTime: Date,
-    forgotPasswordToken: String,
-    forgotPasswordTokenExp: Date
+const User = sequelize.define('user', {
+  id: {
+    type: DataTypes.INTEGER,
+    primaryKey: true,
+    autoIncrement: true
   },
-  {
-    timestamps: true
+  username: {
+    type: DataTypes.STRING,
+    allowNull: false,
+    unique: true
+  },
+  password: {
+    type: DataTypes.STRING,
+    allowNull: false
+  },
+  email: {
+    type: DataTypes.STRING,
+    allowNull: false,
+    unique: true,
+    validate: {
+      isEmail: true
+    }
+  },
+  fullName: {
+    type: DataTypes.STRING,
+    defaultValue: ""
+  },
+  avatarUrl: {
+    type: DataTypes.STRING,
+    defaultValue: "https://i.sstatic.net/l60Hf.png"
+  },
+  status: {
+    type: DataTypes.BOOLEAN,
+    defaultValue: false
+  },
+  loginCount: {
+    type: DataTypes.INTEGER,
+    defaultValue: 0,
+    validate: {
+      min: 0
+    }
+  },
+  isDeleted: {
+    type: DataTypes.BOOLEAN,
+    defaultValue: false
+  },
+  lockTime: {
+    type: DataTypes.DATE
+  },
+  forgotPasswordToken: {
+    type: DataTypes.STRING
+  },
+  forgotPasswordTokenExp: {
+    type: DataTypes.DATE
+  },
+  roleId: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    references: {
+      model: Role,
+      key: 'id'
+    }
   }
-);
-userSchema.pre('save', function () {
-  if (this.isModified("password")) {
-    let salt = bcrypt.genSaltSync(10);
-    this.password = bcrypt.hashSync(this.password, salt)
+}, {
+  timestamps: true,
+  hooks: {
+    beforeCreate: (user) => {
+      const salt = bcrypt.genSaltSync(10);
+      user.password = bcrypt.hashSync(user.password, salt);
+    },
+    beforeUpdate: (user) => {
+      if (user.changed('password')) {
+        const salt = bcrypt.genSaltSync(10);
+        user.password = bcrypt.hashSync(user.password, salt);
+      }
+    }
   }
-})
-userSchema.pre('findOneAndUpdate', function () {
-  console.log(this);
-  if (this._update.password) {
-    let salt = bcrypt.genSaltSync(10);
-    this._update.password = bcrypt.hashSync(this._update.password, salt)
-  }
-})
+});
 
+User.belongsTo(Role, { foreignKey: 'roleId', as: 'role' });
+Role.hasMany(User, { foreignKey: 'roleId' });
 
-module.exports = mongoose.model("user", userSchema);
+module.exports = User;

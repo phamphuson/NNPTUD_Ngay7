@@ -13,7 +13,6 @@ let storage = multer.diskStorage({
     }
 })
 let filterImage = function (req, file, cb) {
-    console.log(file);
     if (file.mimetype.startsWith('image')) {
         cb(null, true)
     } else {
@@ -37,5 +36,9 @@ module.exports = {
         storage: storage,
         limits: 5 * 1024 * 1024,
         fileFilter: filterExel
+    }),
+    uploadAny: multer({
+        storage: storage,
+        limits: 10 * 1024 * 1024 // 10MB limit for general files
     })
 }

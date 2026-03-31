@@ -1,44 +1,44 @@
-let mongoose = require('mongoose')
-let reservationItemSchema = mongoose.Schema({
-    product: {
-        type: mongoose.Types.ObjectId,
-        ref: 'product'
-    },
-    title: {
-        type: String,
-        required: true
-    },
-    quantity: {
-        type: Number,
-        min: 1
-    },
-    price: {
-        type: Number,
-        min: 0
-    },
-    subtotal: {
-        type: Number,
-        min: 0
+const { DataTypes } = require('sequelize');
+const { sequelize } = require('../utils/db');
+const User = require('./users');
+
+const Reservation = sequelize.define('reservation', {
+  id: {
+    type: DataTypes.INTEGER,
+    primaryKey: true,
+    autoIncrement: true
+  },
+  items: {
+    type: DataTypes.JSONB, // Stores the array of reservation items
+    defaultValue: []
+  },
+  status: {
+    type: DataTypes.ENUM("actived", "cancelled", "expired", "paid"),
+    defaultValue: "actived"
+  },
+  expiredIn: {
+    type: DataTypes.DATE
+  },
+  amount: {
+    type: DataTypes.FLOAT,
+    defaultValue: 0,
+    validate: {
+      min: 0
     }
-})
-let reservationSchema = mongoose.Schema({
-    user: {
-        type: mongoose.Types.ObjectId,
-        ref: 'user',
-        required: true
-    },
-    items: {
-        type: [reservationItemSchema],
-        default: []
-    },
-    status: {
-        type: String,
-        enum: ["actived", "cancelled", "expired", "paid"],
-        default: "actived"
-    },
-    expiredIn: Date,
-    amount: {
-        type: Number,
-        min: 0
+  },
+  userId: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    references: {
+      model: User,
+      key: 'id'
     }
-})
+  }
+}, {
+  timestamps: true
+});
+
+Reservation.belongsTo(User, { foreignKey: 'userId', as: 'user' });
+User.hasMany(Reservation, { foreignKey: 'userId' });
+
+module.exports = Reservation;

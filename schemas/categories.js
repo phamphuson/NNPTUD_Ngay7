@@ -1,31 +1,36 @@
-let mongoose = require('mongoose');
-let categorySchema = new mongoose.Schema({
-    name:{
-        type:String,
-        unique:[true,"title khong duoc trung"],
-        required:[true,"title khong duoc rong"]
-    },
-    slug:{
-        type:String,
-        unique:[true,"slug khong duoc trung"],
-        required:[true,"slug khong duoc rong"]
-    },
-    description:{
-        type:String,
-        default:""
-    },
-    image:{
-        type:String,
-        default:"https://i.imgur.com/ZANVnHE.jpeg"
-    }
-    ,
-    isDeleted:{
-        type:Boolean,
-        default:false
-    }
-},{
-    timestamps:true
-})
-module.exports = new mongoose.model(
-    'category',categorySchema
-)
+const { DataTypes } = require('sequelize');
+const { sequelize } = require('../utils/db');
+
+const Category = sequelize.define('category', {
+  id: {
+    type: DataTypes.INTEGER,
+    primaryKey: true,
+    autoIncrement: true
+  },
+  name: {
+    type: DataTypes.STRING,
+    allowNull: false,
+    unique: true
+  },
+  slug: {
+    type: DataTypes.STRING,
+    allowNull: false,
+    unique: true
+  },
+  description: {
+    type: DataTypes.STRING,
+    defaultValue: ""
+  },
+  image: {
+    type: DataTypes.STRING,
+    defaultValue: "https://i.imgur.com/ZANVnHE.jpeg"
+  },
+  isDeleted: {
+    type: DataTypes.BOOLEAN,
+    defaultValue: false
+  }
+}, {
+  timestamps: true
+});
+
+module.exports = Category;

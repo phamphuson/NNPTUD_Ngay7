@@ -1,0 +1,218 @@
+{
+  "id": "fe4b10b3-1ea2-43c1-8434-cc959c2d27a1",
+  "version": "2.0",
+  "name": "https://ananas.vn/",
+  "url": "https://ananas.vn",
+  "tests": [{
+	"id": "tc11_SoldOutProduct",
+	"name": "tc11_SoldOutProduct",
+	"commands": [
+		{ "command": "open", "target": "/", "value": "" },
+		{ "command": "setWindowSize", "target": "1440x819", "value": "" },
+		{ "command": "click", "target": "linkText=SALE OFF", "value": "" },
+		{ "command": "pause", "target": "1500", "value": "" },
+
+		{
+		"command": "executeScript",
+		"target": "return Array.from(document.querySelectorAll('.prd1-right-items > div.item')).filter(el => el.offsetParent !== null).length",
+		"value": "oldCount"
+		},
+		{
+		"command": "executeScript",
+		"target": "return document.body.scrollHeight",
+		"value": "oldHeight"
+		},
+		{ "command": "store", "target": "1", "value": "keepScrolling" },
+
+		{ "command": "while", "target": "${keepScrolling} == 1", "value": "" },
+
+		{
+		"command": "executeScript",
+		"target": "window.scrollTo(0, document.body.scrollHeight)",
+		"value": ""
+		},
+		{ "command": "pause", "target": "2500", "value": "" },
+
+		{
+		"command": "executeScript",
+		"target": "return Array.from(document.querySelectorAll('.prd1-right-items > div.item')).filter(el => el.offsetParent !== null).length",
+		"value": "newCount"
+		},
+		{
+		"command": "executeScript",
+		"target": "return document.body.scrollHeight",
+		"value": "newHeight"
+		},
+		{
+		"command": "executeScript",
+		"target": "return Number(${newCount}) - Number(${oldCount})",
+		"value": "loadedDiff"
+		},
+		{
+		"command": "executeScript",
+		"target": "return Number(${newHeight}) - Number(${oldHeight})",
+		"value": "heightDiff"
+		},
+		{
+		"command": "executeScript",
+		"target": "return (Number(${loadedDiff}) == 0 && Number(${heightDiff}) == 0) ? 1 : 0",
+		"value": "shouldStop"
+		},
+
+		{ "command": "if", "target": "${shouldStop} == 1", "value": "" },
+		{ "command": "store", "target": "0", "value": "keepScrolling" },
+		{ "command": "end", "value": "" },
+
+		{ "command": "store", "target": "${newCount}", "value": "oldCount" },
+		{ "command": "store", "target": "${newHeight}", "value": "oldHeight" },
+
+		{ "command": "end", "value": "" },
+
+		{ "command": "pause", "target": "2000", "value": "" },
+
+		{
+		"command": "executeScript",
+		"target": "return Array.from(document.querySelectorAll('.prd1-right-items .soldout-text')).filter(el => el.offsetParent !== null).length",
+		"value": "finalcount"
+		},
+
+		{ "command": "store", "target": "0", "value": "failCount" },
+
+		{ "command": "if", "target": "${finalcount} == 0", "value": "" },
+		{
+		"command": "executeScript",
+		"target": "return Number(${failCount}) + 1",
+		"value": "tmpFail"
+		},
+		{ "command": "store", "target": "${tmpFail}", "value": "failCount" },
+		{ "command": "end", "value": "" },
+
+		{
+		"command": "executeScript",
+		"target": "return Number(${failCount})",
+		"value": "finalFail"
+		},
+		{ "command": "verify", "target": "finalFail", "value": "0" }
+	]
+	}, {
+	"id": "tc12_ImageProductSoldout",
+	"name": "tc12_ImageProductSoldout",
+	"commands": [
+		{ "command": "open", "target": "/", "value": "" },
+		{ "command": "setWindowSize", "target": "1440x819", "value": "" },
+		{ "command": "click", "target": "linkText=SALE OFF", "value": "" },
+		{ "command": "pause", "target": "1500", "value": "" },
+
+		{
+		"command": "executeScript",
+		"target": "return Array.from(document.querySelectorAll('.prd1-right-items > div.item')).filter(el => el.offsetParent !== null).length",
+		"value": "oldCount"
+		},
+		{
+		"command": "executeScript",
+		"target": "return document.body.scrollHeight",
+		"value": "oldHeight"
+		},
+		{ "command": "store", "target": "1", "value": "keepScrolling" },
+
+		{ "command": "while", "target": "${keepScrolling} == 1", "value": "" },
+
+		{
+		"command": "executeScript",
+		"target": "window.scrollTo(0, document.body.scrollHeight)",
+		"value": ""
+		},
+		{ "command": "pause", "target": "2500", "value": "" },
+
+		{
+		"command": "executeScript",
+		"target": "return Array.from(document.querySelectorAll('.prd1-right-items > div.item')).filter(el => el.offsetParent !== null).length",
+		"value": "newCount"
+		},
+		{
+		"command": "executeScript",
+		"target": "return document.body.scrollHeight",
+		"value": "newHeight"
+		},
+		{
+		"command": "executeScript",
+		"target": "return Number(${newCount}) - Number(${oldCount})",
+		"value": "loadedDiff"
+		},
+		{
+		"command": "executeScript",
+		"target": "return Number(${newHeight}) - Number(${oldHeight})",
+		"value": "heightDiff"
+		},
+		{
+		"command": "executeScript",
+		"target": "return (Number(${loadedDiff}) == 0 && Number(${heightDiff}) == 0) ? 1 : 0",
+		"value": "shouldStop"
+		},
+
+		{ "command": "if", "target": "${shouldStop} == 1", "value": "" },
+		{ "command": "store", "target": "0", "value": "keepScrolling" },
+		{ "command": "end", "value": "" },
+
+		{ "command": "store", "target": "${newCount}", "value": "oldCount" },
+		{ "command": "store", "target": "${newHeight}", "value": "oldHeight" },
+
+		{ "command": "end", "value": "" },
+
+		{ "command": "pause", "target": "2000", "value": "" },
+
+		{
+		"command": "executeScript",
+		"target": "return document.querySelectorAll('.prd1-right-items .thumbnail img').length",
+		"value": "totalimagescount"
+		},
+		{
+		"command": "executeScript",
+		"target": "return Array.from(document.querySelectorAll('.prd1-right-items .thumbnail img')).filter(img => !img.complete || img.naturalWidth === 0).length",
+		"value": "brokencount"
+		},
+		{
+		"command": "executeScript",
+		"target": "return Number(${oldCount}) * 2",
+		"value": "expectedImageCount"
+		},
+
+		{ "command": "store", "target": "0", "value": "failCount" },
+
+		{ "command": "if", "target": "${brokencount} != 0", "value": "" },
+		{
+		"command": "executeScript",
+		"target": "return Number(${failCount}) + 1",
+		"value": "tmpFail"
+		},
+		{ "command": "store", "target": "${tmpFail}", "value": "failCount" },
+		{ "command": "end", "value": "" },
+
+		{ "command": "if", "target": "${totalimagescount} != ${expectedImageCount}", "value": "" },
+		{
+		"command": "executeScript",
+		"target": "return Number(${failCount}) + 1",
+		"value": "tmpFail2"
+		},
+		{ "command": "store", "target": "${tmpFail2}", "value": "failCount" },
+		{ "command": "end", "value": "" },
+
+		{
+		"command": "executeScript",
+		"target": "return Number(${failCount})",
+		"value": "finalFail"
+		},
+		{ "command": "verify", "target": "finalFail", "value": "0" }
+	]
+	}],
+  "suites": [{
+    "id": "80953d57-1837-46ab-baf9-6f8ec6f80475",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["3b623f77-e9eb-41ac-b5c6-9a847c45a8c4"]
+  }],
+  "urls": ["https://ananas.vn/"],
+  "plugins": []
+}

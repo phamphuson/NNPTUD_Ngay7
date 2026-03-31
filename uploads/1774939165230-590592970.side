@@ -1,0 +1,143 @@
+{
+  "id": "f36efd55-ed27-4010-96de-acbadefea50c",
+  "version": "2.0",
+  "name": "tc2",
+  "url": "https://ananas.vn",
+  "tests": [{
+    "id": "32fb84b2-6d9b-41d8-975c-35a2b590291f",
+    "name": "tc_Banner-Black",
+    "commands": [{
+      "id": "549bb096-94a3-4be8-9f8e-f4757dea8478",
+      "comment": "",
+      "command": "open",
+      "target": "/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "2b0ac501-598d-4719-b385-de29d1443ce6",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "1050x660",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "5c7d2e9c-c7b2-43d8-9b07-608910268a65",
+      "comment": "",
+      "command": "click",
+      "target": "linkText=BLACK & BLACK",
+      "targets": [
+        ["linkText=BLACK & BLACK", "linkText"],
+        ["css=.cont-item > .content-collection a", "css:finder"],
+        ["xpath=//a[contains(text(),'BLACK & BLACK')]", "xpath:link"],
+        ["xpath=(//a[contains(@href, '/product-list?gender=&category=&attribute=black')])[2]", "xpath:href"],
+        ["xpath=//h3/a", "xpath:position"],
+        ["xpath=//a[contains(.,'BLACK & BLACK')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "702e720e-3ca4-42c9-86e0-897b9232f519",
+      "comment": "",
+      "command": "close",
+      "target": "",
+      "targets": [],
+      "value": ""
+    }]
+  }],
+  "suites": [{
+    "id": "52f8ca7f-97f5-4df7-bd47-a7c397bf6c19",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": []
+  }],
+  "urls": ["https://ananas.vn/"],
+  "plugins": []
+}{
+  "id": "ananas-black-validation-project",
+  "version": "2.0",
+  "name": "Ananas_Final_Report",
+  "url": "https://ananas.vn",
+  "tests": [{
+    "id": "tc-black-black-scan",
+    "name": "TC_Black_Product_Integrity",
+    "commands": [
+      {
+        "id": "1",
+        "command": "open",
+        "target": "/",
+        "value": ""
+      },
+      {
+        "id": "2",
+        "command": "setWindowSize",
+        "target": "1366x768",
+        "value": ""
+      },
+      {
+        "id": "3",
+        "command": "waitForElementPresent",
+        "target": "xpath=//img[contains(@src, 'black') or contains(@alt, 'BLACK')]",
+        "value": "15000"
+      },
+      {
+        "id": "4",
+        "command": "click",
+        "target": "xpath=//a[contains(.,'BLACK & BLACK')]",
+        "value": ""
+      },
+      {
+        "id": "5",
+        "command": "waitForElementPresent",
+        "target": "css=.product-item",
+        "value": "15000"
+      },
+      {
+        "id": "6",
+        "command": "echo",
+        "target": "Bat dau cuon trang de load full san pham...",
+        "value": ""
+      },
+      {
+        "id": "7",
+        "command": "executeAsyncScript",
+        "target": "const callback = arguments[arguments.length - 1]; let lastHeight = 0; const scrollInterval = setInterval(() => { window.scrollTo(0, document.body.scrollHeight); let currentHeight = document.body.scrollHeight; if (currentHeight === lastHeight) { clearInterval(scrollInterval); callback('Scroll_Finished'); } lastHeight = currentHeight; }, 1200);",
+        "value": ""
+      },
+      {
+        "id": "8",
+        "command": "pause",
+        "target": "2000",
+        "value": ""
+      },
+      {
+        "id": "9",
+        "command": "executeScript",
+        "target": "const items = Array.from(document.querySelectorAll('.product-item')); const invalidItems = []; items.forEach((item, index) => { const name = item.querySelector('.name') ? item.querySelector('.name').innerText.toLowerCase() : ''; const color = item.querySelector('.color') ? item.querySelector('.color').innerText.toLowerCase() : ''; const fullText = name + ' ' + color; if (!fullText.includes('black') && !fullText.includes('den') && !fullText.includes('đen')) { invalidItems.push(`Mon thu ${index + 1}: ${name}`); } }); console.log('--- KET QUA KIEM TRA ---'); console.log('Tong so san pham tim thay:', items.length); if (invalidItems.length > 0) { console.error('Danh sach loi:', invalidItems); return 'false_found_' + invalidItems.length + '_non_black_items'; } return 'true';",
+        "value": "finalResult"
+      },
+      {
+        "id": "10",
+        "command": "verify",
+        "target": "finalResult",
+        "value": "true"
+      },
+      {
+        "id": "11",
+        "command": "echo",
+        "target": "Hoan thanh kiem tra. Tat ca san pham deu hop le!",
+        "value": ""
+      }
+    ]
+  }],
+  "suites": [{
+    "id": "s1",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["tc-black-black-scan"]
+  }],
+  "urls": ["https://ananas.vn/"],
+  "plugins": []
+}

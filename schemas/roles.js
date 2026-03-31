@@ -1,25 +1,27 @@
+const { DataTypes } = require('sequelize');
+const { sequelize } = require('../utils/db');
 
-const mongoose = require("mongoose");
+const Role = sequelize.define('role', {
+  id: {
+    type: DataTypes.INTEGER,
+    primaryKey: true,
+    autoIncrement: true
+  },
+  name: {
+    type: DataTypes.STRING,
+    allowNull: false,
+    unique: true
+  },
+  description: {
+    type: DataTypes.STRING,
+    defaultValue: ""
+  },
+  isDeleted: {
+    type: DataTypes.BOOLEAN,
+    defaultValue: false
+  }
+}, {
+  timestamps: true
+});
 
-const roleSchema = new mongoose.Schema(
-    {
-        name: {
-            type: String,
-            required: true,
-            unique: true
-        },
-        description: {
-            type: String,
-            default: ""
-        },
-        isDeleted: {
-            type: Boolean,
-            default: false
-        }
-    },
-    {
-        timestamps: true
-    }
-);
-
-module.exports = mongoose.model("role", roleSchema);
+module.exports = Role;

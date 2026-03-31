@@ -1,27 +1,31 @@
-let mongoose = require('mongoose');
-let itemCart = mongoose.Schema({
-    product: {
-        type: mongoose.Types.ObjectId,
-        ref: 'product'
-    },
-    quantity: {
-        type: Number,
-        min: 1
-    }
-}, {
-    _id: false
-})
+const { DataTypes } = require('sequelize');
+const { sequelize } = require('../utils/db');
+const User = require('./users');
 
-let cartSchema = mongoose.Schema({
-    user: {
-        type: mongoose.Types.ObjectId,
-        ref: 'user',
-        unique: true,
-        required: true
-    },
-    items: {
-        type: [itemCart],
-        default:[]
+const Cart = sequelize.define('cart', {
+  id: {
+    type: DataTypes.INTEGER,
+    primaryKey: true,
+    autoIncrement: true
+  },
+  items: {
+    type: DataTypes.JSONB, // Stores the array of product/quantity pairs
+    defaultValue: []
+  },
+  userId: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    unique: true,
+    references: {
+      model: User,
+      key: 'id'
     }
-})
-module.exports = new mongoose.model('cart',cartSchema)
+  }
+}, {
+  timestamps: true
+});
+
+Cart.belongsTo(User, { foreignKey: 'userId', as: 'user' });
+User.hasOne(Cart, { foreignKey: 'userId' });
+
+module.exports = Cart;
